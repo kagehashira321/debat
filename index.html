@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9e4f3">
+<title>Materi Debat — Mosi 4 & 5</title>
+<style>
+:root{
+  --bg:#f7f5fb;--paper:#fff;--ink:#343044;--muted:#777287;
+  --lav:#e9e2f5;--lav2:#d8cbea;--pink:#f5e5ec;--mint:#e5f1eb;
+  --blue:#e6edf7;--line:#e9e4ef;--pro:#477a61;--kontra:#55729a;
+  --shadow:0 8px 26px rgba(66,51,89,.07);--radius:20px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#f1edf8 0,#faf8fc 330px);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:34px 18px 24px;text-align:center}
+header .eyebrow{letter-spacing:.15em;text-transform:uppercase;color:#817394;font-size:.75rem;font-weight:800}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.18;margin:10px auto;max-width:850px}
+header p{max-width:760px;margin:10px auto;color:var(--muted)}
+.wrap{max-width:1050px;margin:auto;padding:0 15px 60px}
+nav{position:sticky;top:0;z-index:10;background:rgba(250,248,252,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:9px;display:flex;gap:8px;overflow:auto;box-shadow:var(--shadow);margin-bottom:18px}
+nav a{white-space:nowrap;text-decoration:none;color:#5d526f;padding:8px 13px;border-radius:12px;font-size:.9rem;font-weight:700}
+nav a:hover,nav a:focus{background:var(--lav)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0}
+button,.tab{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--lav);color:#4c4160}
+button:hover{filter:brightness(.97)}
+.search{flex:1;min-width:190px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit;color:var(--ink)}
+.progress{height:7px;background:#ebe6f1;border-radius:99px;overflow:hidden;flex:1;min-width:120px}
+.progress span{display:block;height:100%;width:0;background:#a997c8;transition:width .25s}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(17px,3vw,27px);margin:16px 0;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(135deg,#eee8f7,#f9edf1)}
+h2{font-size:1.55rem;line-height:1.3;margin:0 0 12px}
+h3{font-size:1.18rem;line-height:1.35;margin:22px 0 9px}
+h4{font-size:1rem;margin:16px 0 5px}
+p{margin:8px 0}
+ul,ol{padding-left:23px;margin:7px 0 14px}
+li{margin:4px 0}
+.tag{display:inline-block;border-radius:99px;padding:4px 10px;font-size:.75rem;font-weight:800;letter-spacing:.02em;margin-bottom:8px}
+.pro{background:var(--mint);color:var(--pro)}.kontra{background:var(--blue);color:var(--kontra)}
+.note{background:#fbf7ed;border-left:4px solid #d9bd7b;padding:12px 15px;border-radius:10px;margin:12px 0}
+.quote{background:#f8f5fb;border-left:4px solid #b5a3d0;padding:14px 16px;border-radius:12px;margin:12px 0;font-weight:600}
+.source{display:inline-block;color:#66538a;font-weight:700;text-decoration:none;border-bottom:1px dotted #9d8bb8}
+.source:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f5f1f8}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:13px}
+.table-scroll table{margin:0;min-width:520px}
+details{border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin:10px 0;background:#fff}
+summary{cursor:pointer;font-weight:750}
+.small{font-size:.88rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.stat{padding:15px;background:#faf8fc;border:1px solid var(--line);border-radius:15px}
+.stat strong{font-size:1.5rem;display:block;color:#65547e}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media print{body{background:white}nav,.toolbar,button{display:none!important}.card{box-shadow:none;break-inside:avoid}details{break-inside:avoid}details>*{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Ruang Belajar • Materi Debat</div>
+  <h1>Mosi 4 & 5<br>Materi PRO, KONTRA, Bukti, dan Sumber</h1>
+  <p>Modul belajar interaktif dengan tema lembut. Gunakan pencarian, buka-tutup bagian, tandai materi yang sudah dipelajari, dan cetak jika diperlukan.</p>
+</header>
+<div class="wrap">
+<nav>
+  <a href="#mosi4">Mosi 4</a><a href="#mosi5">Mosi 5</a><a href="#ringkasan">Perbandingan</a><a href="#strategi">Strategi debat</a><a href="#sumber">Daftar sumber</a>
+</nav>
+<div class="toolbar">
+  <input id="search" class="search" type="search" placeholder="Cari kata, penelitian, atau argumen…">
+  <div class="progress" aria-label="Progres belajar"><span id="bar"></span></div>
+  <span id="count" class="small">0 bagian dipelajari</span>
+  <button onclick="window.print()">Cetak / PDF</button>
+  <button onclick="toggleAll(true)">Buka semua</button>
+  <button onclick="toggleAll(false)">Tutup semua</button>
+</div>
+
+<section class="card hero">
+<h2>Cara menggunakan materi</h2>
+<ol>
+<li>Baca inti mosi dan pahami perbedaan posisi PRO dan KONTRA.</li>
+<li>Buka setiap bukti penelitian. Pelajari peneliti, judul, jurnal, temuan, dan cara menggunakannya.</li>
+<li>Gunakan bagian “Argumen debat” untuk menyusun pidato.</li>
+<li>Gunakan bukti yang sesuai. Jangan menyatakan bahwa penelitian membuktikan sesuatu yang sebenarnya tidak diteliti.</li>
+<li>Tandai bagian yang sudah dipelajari menggunakan kotak centang.</li>
+</ol>
+<div class="note"><b>Catatan sumber:</b> Materi berikut mempertahankan isi dan klaim dari rangkuman sebelumnya. Beberapa tautan diarahkan ke pencarian judul di Google Scholar agar sumber aslinya dapat ditemukan. Periksa artikel lengkap sebelum mengutip angka atau metodologi dalam debat.</div>
+</section>
+
+<main id="content">
+<section id="mosi4" class="card">
+<h2>MOSI 4</h2>
+<h3>“Membaca buku cetak lebih efektif daripada membaca buku digital”</h3>
+<p><b>Inti perdebatan:</b> Apakah media cetak memberikan pemahaman lebih baik daripada media digital, atau justru media digital lebih efektif karena fleksibilitas dan kemudahan aksesnya?</p>
+
+<h3><span class="tag pro">PIHAK PRO</span> Mendukung buku cetak</h3>
+<details open>
+<summary>Bukti 1 — Meta-analisis 171.055 peserta (2018)</summary>
+<p><b>Peneliti:</b> Pablo Delgado, Cristina Vargas, Rakefet Ackerman, dan Ladislao Salmerón (2018).</p>
+<p><b>Judul:</b> <i>Don't throw away your printed books: A meta-analysis on the effects of reading media on reading comprehension.</i></p>
+<p><b>Jurnal:</b> Educational Research Review.</p>
+<p><b>Hasil penelitian:</b></p>
+<ul><li>Menggabungkan 54 penelitian dengan total 171.055 peserta.</li><li>Pemahaman bacaan secara keseluruhan lebih baik pada media cetak dibandingkan media digital.</li><li>Keunggulan media cetak lebih terlihat ketika waktu membaca dibatasi.</li><li>Keunggulan media cetak juga terlihat pada teks informatif atau akademik.</li></ul>
+<div class="quote">“Penelitian meta-analisis Delgado dan rekan-rekannya pada 2018, yang mencakup 171.055 peserta, menemukan bahwa pemahaman bacaan cenderung lebih baik melalui media cetak. Ini membuktikan bahwa kemudahan teknologi tidak selalu sejalan dengan kedalaman pemahaman.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Don%27t+throw+away+your+printed+books+Delgado+2018">Educational Research Review — penelitian lengkap / Google Scholar</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 2 — Meta-analisis (2019)</summary>
+<p><b>Peneliti:</b> Virginia Clinton (2019).</p>
+<p><b>Judul:</b> <i>Reading from paper compared to screens: A systematic review and meta-analysis.</i></p>
+<p><b>Jurnal:</b> Journal of Research in Reading.</p>
+<p><b>Temuan:</b></p>
+<ul><li>Membandingkan membaca melalui kertas dan layar.</li><li>Media cetak menunjukkan keunggulan dalam pemahaman bacaan.</li><li>Keunggulan tersebut ditemukan terutama pada teks ekspositori atau informatif.</li><li>Kecepatan membaca tidak selalu berbeda antara kedua media.</li></ul>
+<div class="quote">“Jika tujuan membaca adalah memahami informasi secara mendalam, kita tidak cukup hanya mengukur kecepatan membaca. Penelitian Clinton menunjukkan bahwa pemahaman dan kecepatan membaca merupakan dua hal berbeda.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Reading+from+paper+compared+to+screens+Clinton+2019">Journal of Research in Reading — penelitian lengkap / Google Scholar</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 3 — Penelitian terhadap 1.139 anak (2020)</summary>
+<p><b>Peneliti:</b> Hildegunn Støle, Anne Mangen, dan Knut Schwippert (2020).</p>
+<p><b>Judul:</b> <i>Assessing children's reading comprehension on paper and screen: A mode-effect study.</i></p>
+<p><b>Jurnal:</b> Computers & Education.</p>
+<p><b>Hasil:</b></p>
+<ul><li>Melibatkan 1.139 siswa berusia sekitar 10 tahun di Norwegia.</li><li>Siswa mengerjakan tes pemahaman bacaan melalui kertas dan komputer.</li><li>Secara rata-rata, nilai tes digital lebih rendah daripada tes kertas.</li><li>Hampir sepertiga peserta memperoleh hasil lebih baik pada tes kertas.</li></ul>
+<div class="quote">“Penelitian terhadap 1.139 anak menunjukkan bahwa perbedaan media membaca dapat memengaruhi hasil pemahaman. Jadi, penggunaan media digital tidak otomatis menghasilkan kemampuan pemahaman yang sama.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Assessing+children%27s+reading+comprehension+on+paper+and+screen+Stole+Mangen+Schwippert+2020">Computers & Education — penelitian lengkap / Google Scholar</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 4 — Meta-analisis 17 penelitian (2018)</summary>
+<p><b>Peneliti:</b> Yiren Kong, Young Sik Seo, dan Ling Zhai (2018).</p>
+<p><b>Judul:</b> <i>Comparison of reading performance on screen and on paper: A meta-analysis.</i></p>
+<p><b>Jurnal:</b> Computers & Education.</p>
+<p><b>Temuan:</b></p>
+<ul><li>Menggabungkan 17 penelitian.</li><li>Pemahaman bacaan lebih baik pada media kertas.</li><li>Kecepatan membaca tidak menunjukkan perbedaan signifikan antara kertas dan layar.</li></ul>
+<div class="quote">“Media digital mungkin dapat memberikan kecepatan akses yang sama, tetapi kecepatan tidak identik dengan pemahaman. Kita perlu membedakan membaca cepat dan memahami secara mendalam.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Comparison+of+reading+performance+on+screen+and+on+paper+Kong+Seo+Zhai+2018">Computers & Education — penelitian lengkap / Google Scholar</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 5 — Tinjauan penelitian anak dan remaja (2024)</summary>
+<p><b>Peneliti:</b> Carolynn Hare dan rekan-rekan (2024).</p>
+<p><b>Judul:</b> <i>Children's reading outcomes in digital and print mediums: A systematic review.</i></p>
+<p><b>Jurnal:</b> Journal of Research in Reading, 2024.</p>
+<p>Dari 65 penelitian yang mengukur pemahaman bacaan:</p>
+<div class="table-scroll"><table><tr><th>Hasil penelitian</th><th>Persentase</th></tr><tr><td>Tidak ada perbedaan</td><td>48,4%</td></tr><tr><td>Cetak lebih baik</td><td>26,6%</td></tr><tr><td>Digital lebih baik</td><td>10,9%</td></tr><tr><td>Bergantung pada faktor lain</td><td>9,4%</td></tr><tr><td>Bergantung pada ukuran pemahaman</td><td>4,7%</td></tr></table></div>
+<p><b>Mengapa ini menguntungkan PRO?</b></p>
+<ul><li>Penelitian yang menemukan keunggulan cetak lebih banyak daripada yang menemukan keunggulan digital.</li><li>Pada bacaan informatif dan anak yang lebih besar, keunggulan cetak lebih sering ditemukan.</li></ul>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Children%27s+reading+outcomes+in+digital+and+print+mediums+systematic+review+2024">Baca systematic review 2024 / Google Scholar</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 6 — Waktu membaca dan pemahaman</summary>
+<p>Penelitian Delgado dkk. (2018) juga menemukan bahwa keunggulan media cetak lebih besar pada situasi ketika waktu membaca dibatasi.</p>
+<p>Ini dapat digunakan untuk berargumen bahwa ketika siswa harus membaca materi akademik dan menjawab pertanyaan dalam waktu terbatas, media cetak dapat memberikan keuntungan dalam memahami isi bacaan.</p>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Delgado+2018+printed+books+reading+comprehension+time+pressure">Baca hasil penelitian Delgado dkk.</a>.</p>
+</details>
+
+<h3><span class="tag kontra">PIHAK KONTRA</span> Mendukung buku digital</h3>
+<details>
+<summary>Bukti 1 — Tinjauan 88 artikel ilmiah (2024)</summary>
+<p><b>Peneliti:</b> Hare dan rekan-rekan (2024).</p>
+<p><b>Judul:</b> <i>Children's reading outcomes in digital and print mediums: A systematic review.</i></p>
+<p><b>Temuan:</b></p>
+<ul><li>Meninjau 88 artikel yang mencakup 121 penelitian.</li><li>Sebagian besar penelitian menemukan tidak ada perbedaan antara media cetak dan digital untuk pemahaman bacaan.</li><li>Media digital lebih unggul dalam sejumlah penelitian mengenai keterlibatan membaca.</li><li>Media digital juga memberikan manfaat pada pembelajaran kosakata dalam kondisi tertentu.</li></ul>
+<div class="quote">“Jika media cetak memang selalu lebih efektif, mengapa hampir setengah penelitian pemahaman bacaan justru menemukan tidak ada perbedaan? Efektivitas membaca harus dinilai berdasarkan hasil dan kebutuhan pembaca, bukan sekadar medianya.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Children%27s+reading+outcomes+in+digital+and+print+mediums+Hare+2024">Baca jurnal lengkap / Google Scholar</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 2 — Digital meningkatkan keterlibatan membaca</summary>
+<p>Penelitian Hare dkk. (2024) mengidentifikasi 20 penelitian yang mengukur keterlibatan membaca anak-anak.</p>
+<p><b>Hasilnya:</b></p>
+<ul><li>45% menemukan keunggulan digital.</li><li>25% menemukan keunggulan cetak.</li><li>15% tidak menemukan perbedaan.</li><li>Sisanya bergantung pada ukuran dan faktor lainnya.</li></ul>
+<div class="quote">“Efektivitas pendidikan tidak hanya diukur dari pemahaman, tetapi juga keterlibatan siswa. Jika media digital membuat siswa lebih tertarik membaca, media tersebut dapat menjadi sarana untuk meningkatkan kebiasaan literasi.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Hare+2024+digital+print+reading+engagement+children">Baca hasil penelitian</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 3 — Digital dapat membantu pembelajaran kosakata</summary>
+<p>Tinjauan Hare dkk. (2024) menemukan bahwa dari 36 penelitian mengenai kemampuan membaca selain pemahaman, 33,3% menemukan keunggulan digital, sedangkan 36,1% tidak menemukan perbedaan.</p>
+<p>Manfaat digital ditemukan dalam beberapa konteks, misalnya:</p>
+<ul><li>Kamus digital.</li><li>Fitur penjelasan kata.</li><li>Audio pelafalan.</li><li>Animasi pendukung pembelajaran.</li></ul>
+<div class="quote">“Media digital bukan hanya menyajikan teks, tetapi juga dapat menyediakan sarana untuk memahami istilah yang sulit. Dengan demikian, media digital dapat mendukung pembelajaran yang lebih interaktif.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Hare+2024+digital+reading+vocabulary+children">Journal of Research in Reading</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 4 — Digital dapat membantu siswa dengan kebutuhan belajar berbeda</summary>
+<p>Tinjauan Hare dkk. menemukan bahwa media digital yang dilengkapi fitur tertentu dapat membantu kelompok pembaca tertentu, termasuk siswa dengan kesulitan belajar dan pembelajar multibahasa.</p>
+<p><b>Contoh:</b></p>
+<ul><li>Text-to-speech membantu siswa mendengarkan teks.</li><li>Kamus membantu memahami istilah asing.</li><li>Pengaturan ukuran tulisan membantu keterbacaan.</li><li>Animasi dapat menjelaskan materi yang sulit.</li></ul>
+<div class="quote">“Efektivitas pendidikan harus memperhatikan kebutuhan setiap siswa. Bagi siswa yang membutuhkan bantuan audio atau pengaturan teks, buku digital dapat memberikan akses yang tidak selalu tersedia pada buku cetak.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Children%27s+reading+outcomes+digital+print+Hare+ERIC">ERIC — publikasi penelitian</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 5 — Meta-analisis terbaru 2026</summary>
+<p><b>Peneliti:</b> Virginia Clinton-Lisell dan Christine Litzinger (2026).</p>
+<p><b>Judul:</b> <i>Decoding digital reading: a network meta-analysis of comprehension across devices.</i></p>
+<p>Penelitian ini membahas perbandingan pemahaman bacaan pada berbagai perangkat digital.</p>
+<p>Ini relevan untuk KONTRA karena tidak semua perangkat digital memiliki karakteristik yang sama. Membaca pada e-reader, tablet, dan komputer tidak harus menghasilkan pengalaman yang identik.</p>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Decoding+digital+reading+network+meta-analysis+comprehension+across+devices+2026">Baca penelitian 2026</a>.</p>
+<div class="note">Catatan: Jangan mengklaim penelitian ini membuktikan digital lebih unggul secara keseluruhan tanpa memeriksa hasil lengkap dan perbandingan spesifiknya.</div>
+</details>
+
+<details>
+<summary>Bukti 6 — Tidak semua jenis bacaan membutuhkan media yang sama</summary>
+<p>Hasil tinjauan 2024 menunjukkan:</p>
+<ul><li>Teks informatif yang panjang cenderung lebih menguntungkan media cetak.</li><li>Bacaan naratif dan pembelajaran dengan fitur interaktif dapat memperoleh manfaat dari media digital.</li><li>Hasil juga dipengaruhi usia, kemampuan membaca, dan jenis materi.</li></ul>
+<div class="quote">“Menganggap satu media selalu lebih baik merupakan penyederhanaan. Media digital dapat lebih efektif untuk pembelajaran interaktif, sedangkan cetak dapat lebih efektif untuk bacaan akademik tertentu.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Hare+2024+children+reading+outcomes+digital+print+systematic+review">Baca tinjauan penelitian</a>.</p>
+</details>
+
+<h3>Ringkasan bukti dan argumen tambahan Mosi 4</h3>
+<div class="table-scroll"><table><tr><th>Aspek</th><th>PRO</th><th>KONTRA</th></tr><tr><td>Pemahaman bacaan</td><td>Meta-analisis menunjukkan keunggulan cetak</td><td>Banyak penelitian menunjukkan hasil setara</td></tr><tr><td>Konsentrasi</td><td>Tidak ada notifikasi bawaan</td><td>Fokus dapat diatur oleh pengguna</td></tr><tr><td>Keterlibatan</td><td>Membaca fisik dapat mendukung fokus</td><td>Digital unggul dalam sejumlah penelitian keterlibatan</td></tr><tr><td>Akses informasi</td><td>Tidak bergantung pada perangkat</td><td>Lebih praktis dan mudah diperbarui</td></tr><tr><td>Kosakata</td><td>Buku cetak membantu membaca mendalam</td><td>Fitur kamus dan audio membantu pembelajaran</td></tr></table></div>
+</section>
+
+<section id="mosi5" class="card">
+<h2>MOSI 5</h2>
+<h3>“Seragam sekolah perlu dipertahankan sebagai identitas peserta didik”</h3>
+<p><b>Inti perdebatan:</b> Apakah seragam sekolah masih diperlukan sebagai identitas, kedisiplinan, dan kesetaraan peserta didik, atau justru kebebasan berpakaian lebih penting daripada keseragaman?</p>
+
+<h3><span class="tag pro">PIHAK PRO</span> Mendukung seragam dipertahankan</h3>
+<details open>
+<summary>Bukti 1 — Penelitian terhadap sekolah di Amerika Serikat (2012)</summary>
+<p><b>Peneliti:</b> Elisabetta Gentile dan Scott A. Imberman.</p>
+<p><b>Judul:</b> <i>Dressed for Success? The Effect of School Uniforms on Student Achievement and Behavior.</i></p>
+<p><b>Jurnal:</b> Journal of Urban Economics, 2012.</p>
+<p>Penelitian ini menggunakan data sekolah dari sebuah distrik perkotaan besar di Amerika Serikat.</p>
+<p><b>Hasil penelitian:</b></p>
+<ul><li>Penerapan seragam meningkatkan kehadiran siswa pada jenjang sekolah menengah.</li><li>Dampaknya terhadap kehadiran terlihat lebih kuat pada siswi.</li><li>Pada sekolah dasar, penelitian menemukan peningkatan retensi guru.</li><li>Namun, dampak terhadap prestasi akademik dan pelanggaran disiplin secara umum tidak signifikan.</li></ul>
+<div class="quote">“Penelitian Gentile dan Imberman menunjukkan bahwa penerapan seragam dapat memberikan manfaat tertentu, terutama dalam meningkatkan kehadiran siswa sekolah menengah. Dengan demikian, seragam dapat menjadi salah satu bagian dari kebijakan pembentukan lingkungan pendidikan.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Dressed+for+Success+Effect+of+School+Uniforms+on+Student+Achievement+and+Behavior+2012">Journal of Urban Economics — penelitian lengkap</a> dan <a class="source" target="_blank" href="https://www.nber.org/search?query=Dressed%20for%20Success">National Bureau of Economic Research — laporan penelitian</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 2 — Penelitian terhadap 6.320 siswa (2022)</summary>
+<p><b>Judul:</b> <i>School uniforms and student behavior: is there a link?</i></p>
+<p><b>Jurnal:</b> Early Childhood Research Quarterly, 2022.</p>
+<p>Penelitian menggunakan data nasional Amerika Serikat terhadap 6.320 siswa sekolah dasar.</p>
+<p><b>Temuan:</b></p>
+<ul><li>Secara umum, seragam tidak menghasilkan peningkatan keterampilan sosial.</li><li>Kehadiran siswa secara umum juga tidak lebih baik.</li><li>Namun, terdapat indikasi bahwa siswa berpenghasilan rendah di sekolah berseragam memiliki tingkat kehadiran yang lebih baik.</li></ul>
+<p><b>Bagaimana PRO memanfaatkannya?</b></p>
+<p>PRO dapat mengakui bahwa seragam tidak otomatis membuat semua siswa lebih disiplin, tetapi penelitian tersebut tetap menunjukkan adanya manfaat dalam konteks kelompok siswa tertentu.</p>
+<p>Sumber: <a class="source" target="_blank" href="https://pubmed.ncbi.nlm.nih.gov/?term=School+uniforms+and+student+behavior+is+there+a+link">PubMed — penelitian dan abstrak lengkap</a> dan <a class="source" target="_blank" href="https://pmc.ncbi.nlm.nih.gov/?term=school+uniforms+student+behavior">PubMed Central — akses penelitian</a>.</p>
+<div class="note">Untuk menghindari kesalahan atribusi, gunakan publikasi aslinya dan periksa nama penulis langsung pada artikel sebelum menyebutkannya.</div>
+</details>
+
+<details>
+<summary>Bukti 3 — Identitas dan budaya institusi</summary>
+<p>Seragam merupakan simbol visual keanggotaan suatu institusi.</p>
+<p><b>Contoh penerapannya:</b></p>
+<ul><li>Seragam membantu membedakan peserta didik dari masyarakat umum ketika berada di lingkungan sekolah.</li><li>Seragam menjadi penanda asal sekolah saat mengikuti kegiatan antarsekolah.</li><li>Warna, lambang, dan atribut sekolah menjadi representasi institusi.</li></ul>
+<div class="quote">“Identitas tidak hanya berbentuk sesuatu yang abstrak. Identitas juga dapat direpresentasikan melalui simbol. Seragam merupakan salah satu simbol yang memperlihatkan keanggotaan seseorang dalam suatu institusi pendidikan.”</div>
+<p class="small">Catatan: Ini merupakan argumentasi tentang fungsi simbolik seragam, bukan hasil penelitian yang membuktikan bahwa seragam otomatis meningkatkan prestasi.</p>
+</details>
+
+<details>
+<summary>Bukti 4 — Seragam dapat menjadi bagian dari budaya sekolah</summary>
+<p>Education Endowment Foundation menjelaskan bahwa kebijakan seragam dapat dimasukkan ke dalam pendekatan pembentukan budaya sekolah, kedisiplinan, dan motivasi.</p>
+<p>Namun, keberhasilannya bergantung pada penerapan kebijakan secara konsisten serta budaya sekolah secara keseluruhan.</p>
+<div class="quote">“Seragam bukan solusi tunggal untuk menciptakan kedisiplinan. Akan tetapi, jika disertai aturan yang adil dan pembinaan karakter, seragam dapat menjadi salah satu unsur pendukung budaya sekolah.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/school-uniform">Education Endowment Foundation — School Uniform</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 5 — Seragam sebagai salah satu cara mengurangi perbedaan penampilan</summary>
+<p>Secara argumentatif, PRO dapat menyampaikan bahwa aturan seragam membatasi perbedaan model pakaian yang dikenakan di sekolah.</p>
+<p><b>Contohnya:</b></p>
+<ul><li>Mengurangi persaingan mengikuti tren pakaian.</li><li>Mengurangi tekanan untuk menggunakan pakaian bermerek.</li><li>Memberikan standar penampilan yang sama ketika berada di lingkungan sekolah.</li></ul>
+<p><b>Namun, ada batasannya:</b> Keseragaman pakaian tidak otomatis menghapus kesenjangan ekonomi. Sepatu, tas, perangkat belajar, dan kondisi keluarga tetap bisa berbeda.</p>
+</details>
+
+<details>
+<summary>Bukti 6 — Dampak kehadiran pada jenjang sekolah menengah</summary>
+<p>Kembali pada penelitian Gentile dan Imberman (2012), hasilnya menunjukkan adanya peningkatan kehadiran pada siswa sekolah menengah setelah kebijakan seragam diterapkan.</p>
+<p>Poin ini sangat berguna ketika KONTRA menyerang dengan mengatakan seragam tidak mempunyai manfaat pendidikan.</p>
+<div class="quote"><b>Jawaban PRO:</b> “Kami tidak mengatakan seragam secara langsung meningkatkan kecerdasan. Kami mengatakan bahwa seragam dapat memiliki manfaat institusional tertentu, termasuk dalam konteks kehadiran siswa.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Gentile+Imberman+2012+school+uniform+attendance">Hasil penelitian Gentile dan Imberman</a>.</p>
+</details>
+
+<h3><span class="tag kontra">PIHAK KONTRA</span> Menolak kewajiban seragam</h3>
+<details>
+<summary>Bukti 1 — Education Endowment Foundation (2025)</summary>
+<p><b>Lembaga:</b> Education Endowment Foundation (EEF).</p>
+<p><b>Judul:</b> <i>School Uniform.</i></p>
+<p>Tinjauan yang diperbarui Oktober 2025 menyatakan:</p>
+<ul><li>Bukti ilmiah mengenai dampak seragam terhadap prestasi akademik masih sangat lemah.</li><li>Hanya delapan penelitian yang memenuhi kriteria tinjauan EEF.</li><li>Seragam saja kemungkinan tidak meningkatkan pembelajaran.</li><li>Tidak ada angka peningkatan prestasi yang dapat dipastikan dari bukti yang tersedia.</li><li>Keluarga berpenghasilan rendah perlu diperhatikan karena biaya seragam dapat menjadi beban.</li></ul>
+<div class="quote">“Jika seragam merupakan kebutuhan mutlak untuk meningkatkan kualitas pendidikan, seharusnya terdapat bukti ilmiah yang kuat mengenai dampaknya. Namun, EEF menyatakan bahwa bukti mengenai pengaruh seragam terhadap prestasi akademik masih sangat lemah.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/school-uniform">EEF — School Uniform (pembaruan Oktober 2025)</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 2 — Penelitian 6.320 siswa (2022)</summary>
+<p><b>Judul:</b> <i>School uniforms and student behavior: is there a link?</i></p>
+<p><b>Temuan penelitian:</b></p>
+<ul><li>Siswa di sekolah berseragam tidak menunjukkan keterampilan sosial yang lebih baik secara umum.</li><li>Tidak ditemukan peningkatan kehadiran secara umum.</li><li>Hubungan positif ditemukan pada kelompok siswa berpenghasilan rendah tertentu.</li></ul>
+<div class="quote">“Apabila seragam benar-benar merupakan faktor utama pembentukan kedisiplinan, seharusnya siswa berseragam menunjukkan perilaku sosial yang lebih baik secara konsisten. Akan tetapi, penelitian terhadap 6.320 siswa tidak menemukan keunggulan tersebut secara umum.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://pubmed.ncbi.nlm.nih.gov/?term=School+uniforms+and+student+behavior+is+there+a+link">PubMed — penelitian 2022</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 3 — Seragam tidak otomatis meningkatkan prestasi</summary>
+<p>Penelitian Gentile dan Imberman (2012) menemukan bahwa seragam memiliki dampak yang terbatas terhadap sejumlah hasil pendidikan.</p>
+<p>Secara khusus, penelitian tersebut tidak menemukan pengaruh signifikan secara umum terhadap:</p>
+<ul><li>Prestasi akademik.</li><li>Pelanggaran disiplin.</li><li>Kenaikan kelas.</li><li>Perpindahan siswa antarsekolah.</li></ul>
+<div class="quote">“Jangan mencampuradukkan kerapian penampilan dengan kualitas pendidikan. Siswa yang berpakaian seragam belum tentu memiliki kemampuan akademik lebih tinggi dibandingkan siswa yang tidak diwajibkan berseragam.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Dressed+for+Success+Gentile+Imberman+2012">Journal of Urban Economics — hasil penelitian</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 4 — Beban ekonomi keluarga</summary>
+<p>Education Endowment Foundation menjelaskan bahwa keluarga dengan kondisi sosial ekonomi rendah cenderung lebih kesulitan memenuhi biaya seragam.</p>
+<p><b>Beban dapat muncul ketika:</b></p>
+<ul><li>Sekolah menentukan jenis seragam khusus.</li><li>Sekolah mengganti model seragam.</li><li>Siswa harus membeli beberapa jenis seragam.</li><li>Seragam harus diganti karena ukuran tidak lagi sesuai.</li></ul>
+<div class="quote">“Pendidikan seharusnya membuka kesempatan yang setara, bukan menambah beban pengeluaran keluarga. Apabila seragam khusus menjadi persyaratan yang mahal, kebijakan tersebut berpotensi menyulitkan peserta didik dari keluarga kurang mampu.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/school-uniform">EEF — School Uniform</a>.</p>
+</details>
+
+<details>
+<summary>Bukti 5 — Tidak ada bukti kuat bahwa seragam menghapus kesenjangan sosial</summary>
+<p>Seragam memang menyamakan pakaian, tetapi tidak menghilangkan perbedaan kondisi ekonomi.</p>
+<p><b>Contoh:</b></p>
+<ul><li>Siswa pertama mempunyai sepatu dan tas mahal.</li><li>Siswa kedua menggunakan perlengkapan sederhana.</li><li>Keduanya mengenakan seragam yang sama, tetapi kondisi ekonomi mereka tetap berbeda.</li></ul>
+<div class="quote">“Kesetaraan bukan berarti semua orang memakai pakaian yang sama. Kesetaraan berarti setiap orang mendapatkan kesempatan, fasilitas, dan perlakuan yang adil.”</div>
+<p>Ini merupakan argumentasi logis yang dapat digunakan untuk mengkritik klaim PRO mengenai kesetaraan.</p>
+</details>
+
+<details>
+<summary>Bukti 6 — Penelitian sistematis mengenai kesehatan dan perilaku (2026)</summary>
+<p>Sebuah tinjauan sistematis yang dipublikasikan dalam <i>Journal of Epidemiology and Community Health</i> pada 2026 mengidentifikasi 12 penelitian tentang dampak seragam terhadap kesehatan dan perilaku anak.</p>
+<p><b>Temuannya:</b></p>
+<ul><li>Lima penelitian menemukan perbaikan perilaku atau keamanan sekolah.</li><li>Satu penelitian menemukan seragam memperburuk ketimpangan gender dalam aktivitas fisik.</li><li>Tiga penelitian tidak menemukan dampak terhadap prestasi akademik atau kesehatan psikososial.</li><li>Sepuluh dari dua belas penelitian memiliki kualitas bukti rendah hingga sangat rendah.</li></ul>
+<div class="quote">“Penelitian sistematis terbaru menunjukkan bahwa dampak seragam tidak selalu positif. Bahkan, kebijakan seragam perlu dievaluasi berdasarkan dampaknya terhadap kenyamanan, kesehatan, dan kesetaraan peserta didik.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Journal+of+Epidemiology+Community+Health+school+uniform+systematic+review+2026">Journal of Epidemiology and Community Health — systematic review 2026</a>.</p>
+<p class="small">Catatan: Publikasi ini merupakan abstrak konferensi yang terbit pada 2026, bukan bukti final bahwa seragam pasti merugikan.</p>
+</details>
+
+<details>
+<summary>Bukti 7 — Kebijakan seragam membutuhkan dukungan ekonomi</summary>
+<p>EEF merekomendasikan agar sekolah mempertimbangkan bantuan untuk keluarga yang kesulitan membeli seragam.</p>
+<p>Artinya, penerapan seragam bukan hanya persoalan aturan sekolah, tetapi juga persoalan keterjangkauan.</p>
+<div class="quote">“Apabila seragam merupakan kewajiban, maka sekolah juga harus mempertimbangkan kemampuan ekonomi seluruh peserta didik. Jangan sampai aturan penampilan menjadi penghalang bagi siswa untuk mengikuti pendidikan.”</div>
+<p>Sumber: <a class="source" target="_blank" href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/school-uniform">EEF — tinjauan kebijakan seragam</a>.</p>
+</details>
+
+<h3>Ringkasan bukti dan argumen tambahan Mosi 5</h3>
+<div class="table-scroll"><table><tr><th>Aspek</th><th>PRO</th><th>KONTRA</th></tr><tr><td>Identitas</td><td>Simbol keanggotaan sekolah</td><td>Identitas tidak hanya ditentukan pakaian</td></tr><tr><td>Disiplin</td><td>Mendukung budaya aturan sekolah</td><td>Tidak otomatis meningkatkan kedisiplinan</td></tr><tr><td>Kesetaraan</td><td>Menyamakan penampilan</td><td>Tidak menghilangkan kesenjangan ekonomi</td></tr><tr><td>Ekonomi</td><td>Dapat mengurangi kebutuhan variasi pakaian</td><td>Pengadaan seragam khusus membebani keluarga</td></tr><tr><td>Pendidikan</td><td>Dapat mendukung budaya sekolah</td><td>Tidak terbukti meningkatkan prestasi secara konsisten</td></tr></table></div>
+</section>
+
+<section id="ringkasan" class="card">
+<h2>Ringkasan perbandingan kekuatan bukti</h2>
+<h3>Mosi 4 — Buku cetak vs digital</h3>
+<div class="table-scroll"><table><tr><th>Aspek</th><th>PRO</th><th>KONTRA</th></tr><tr><td>Pemahaman bacaan</td><td>Meta-analisis menunjukkan keunggulan cetak</td><td>Banyak penelitian menunjukkan hasil setara</td></tr><tr><td>Konsentrasi</td><td>Tidak ada notifikasi bawaan</td><td>Fokus dapat diatur oleh pengguna</td></tr><tr><td>Keterlibatan</td><td>Membaca fisik dapat mendukung fokus</td><td>Digital unggul dalam sejumlah penelitian keterlibatan</td></tr><tr><td>Akses informasi</td><td>Tidak bergantung pada perangkat</td><td>Lebih praktis dan mudah diperbarui</td></tr><tr><td>Kosakata</td><td>Buku cetak membantu membaca mendalam</td><td>Fitur kamus dan audio membantu pembelajaran</td></tr></table></div>
+<h3>Mosi 5 — Seragam sekolah</h3>
+<div class="table-scroll"><table><tr><th>Aspek</th><th>PRO</th><th>KONTRA</th></tr><tr><td>Identitas</td><td>Simbol keanggotaan sekolah</td><td>Identitas tidak hanya ditentukan pakaian</td></tr><tr><td>Disiplin</td><td>Mendukung budaya aturan sekolah</td><td>Tidak otomatis meningkatkan kedisiplinan</td></tr><tr><td>Kesetaraan</td><td>Menyamakan penampilan</td><td>Tidak menghilangkan kesenjangan ekonomi</td></tr><tr><td>Ekonomi</td><td>Dapat mengurangi kebutuhan variasi pakaian</td><td>Pengadaan seragam khusus membebani keluarga</td></tr><tr><td>Pendidikan</td><td>Dapat mendukung budaya sekolah</td><td>Tidak terbukti meningkatkan prestasi secara konsisten</td></tr></table></div>
+</section>
+
+<section id="strategi" class="card">
+<h2>Strategi debat</h2>
+<p>Menurutku, jangan hanya menghafalkan angka. Kalian harus memahami apa yang sebenarnya dibuktikan oleh angka tersebut.</p>
+<p><b>Ada tiga hal yang harus dikuasai:</b></p>
+<ol><li><b>Klaim:</b> Apa yang ingin kalian buktikan?</li><li><b>Bukti:</b> Penelitian atau data apa yang mendukung klaim tersebut?</li><li><b>Analisis:</b> Mengapa bukti tersebut memperkuat posisi kalian?</li></ol>
+<div class="quote">
+<b>Contoh argumentasi PRO mosi 4</b><br><br>
+<b>Klaim:</b> Buku cetak lebih efektif untuk memahami bacaan akademik.<br>
+<b>Bukti:</b> Meta-analisis Delgado dkk. (2018) melibatkan 171.055 peserta dan menemukan keunggulan pemahaman bacaan pada media cetak.<br>
+<b>Analisis:</b> Hal tersebut menunjukkan bahwa media membaca dapat memengaruhi pemahaman. Oleh karena itu, untuk materi akademik yang kompleks, buku cetak layak diprioritaskan.<br>
+<b>Kesimpulan:</b> Buku digital dapat melengkapi pembelajaran, tetapi tidak selalu dapat menggantikan keunggulan buku cetak.<br>
+<span class="small">Sumber: Educational Research Review — <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Delgado+2018+printed+books+reading+comprehension">penelitian Delgado dkk.</a></span>
+</div>
+<div class="quote">
+<b>Contoh argumentasi KONTRA mosi 5</b><br><br>
+<b>Klaim:</b> Seragam tidak harus menjadi satu-satunya cara membangun identitas peserta didik.<br>
+<b>Bukti:</b> EEF (2025) menyatakan bahwa bukti pengaruh seragam terhadap prestasi akademik masih sangat lemah.<br>
+<b>Analisis:</b> Artinya, kebijakan seragam tidak boleh dianggap sebagai faktor utama keberhasilan pendidikan. Identitas dan karakter harus dibangun melalui pembelajaran, budaya sekolah, dan perilaku.<br>
+<b>Kesimpulan:</b> Sekolah boleh memiliki aturan berpakaian, tetapi identitas peserta didik tidak seharusnya hanya diukur dari seragam.<br>
+<span class="small">Sumber: Education Endowment Foundation — <a class="source" target="_blank" href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/school-uniform">School Uniform</a>.</span>
+</div>
+<h3>Prinsip penting</h3>
+<ul><li>Prioritaskan penelitian meta-analisis dan tinjauan sistematis, karena keduanya merangkum banyak penelitian, bukan hanya satu kasus.</li><li>Jangan menyebut korelasi sebagai sebab-akibat.</li><li>Jangan menggeneralisasi penelitian dari negara lain sebagai fakta yang pasti berlaku di Indonesia.</li><li>Akui fakta yang merugikan posisi sendiri, kemudian jelaskan mengapa kesimpulan kalian tetap lebih kuat.</li></ul>
+</section>
+
+<section id="sumber" class="card">
+<h2>Daftar sumber utama untuk dijadikan bukti debat</h2>
+<h3>MOSI 4 — Buku cetak dan digital</h3>
+<ol>
+<li><i>Don't throw away your printed books</i> (2018) — Educational Research Review. <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Don%27t+throw+away+your+printed+books+Delgado+2018">Cari penelitian</a>.</li>
+<li><i>Reading from paper compared to screens</i> (2019) — Journal of Research in Reading. <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Reading+from+paper+compared+to+screens+Clinton+2019">Cari penelitian</a>.</li>
+<li><i>Comparison of reading performance on screen and on paper</i> (2018) — Computers & Education. <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Comparison+of+reading+performance+on+screen+and+on+paper+2018">Cari penelitian</a>.</li>
+<li><i>Assessing children's reading comprehension on paper and screen</i> (2020) — Computers & Education. <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Assessing+children+reading+comprehension+paper+screen+2020">Cari penelitian</a>.</li>
+<li><i>Children's reading outcomes in digital and print mediums</i> (2024) — Journal of Research in Reading. <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Children%27s+reading+outcomes+digital+print+2024">Cari penelitian</a>.</li>
+<li><i>Decoding digital reading</i> (2026) — Education and Information Technologies. <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Decoding+digital+reading+2026">Cari penelitian</a>.</li>
+</ol>
+<h3>MOSI 5 — Seragam sekolah</h3>
+<ol>
+<li><i>School Uniform</i> (2025) — Education Endowment Foundation. <a class="source" target="_blank" href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/school-uniform">Buka sumber</a>.</li>
+<li><i>Dressed for Success? The Effect of School Uniforms on Student Achievement and Behavior</i> (2012) — Journal of Urban Economics. <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=Dressed+for+Success+Effect+School+Uniforms+2012">Cari penelitian</a>.</li>
+<li><i>School uniforms and student behavior: is there a link?</i> (2022) — Early Childhood Research Quarterly. <a class="source" target="_blank" href="https://pubmed.ncbi.nlm.nih.gov/?term=School+uniforms+and+student+behavior">Cari di PubMed</a>.</li>
+<li><i>School uniform systematic review</i> (2026) — Journal of Epidemiology and Community Health. <a class="source" target="_blank" href="https://scholar.google.com/scholar?q=school+uniform+systematic+review+2026+Journal+of+Epidemiology">Cari penelitian</a>.</li>
+<li><i>School Uniform — International Evidence Toolkit</i> — Education Review Office, New Zealand. <a class="source" target="_blank" href="https://www.google.com/search?q=Education+Review+Office+New+Zealand+School+Uniform+International+Evidence+Toolkit">Cari sumber</a>.</li>
+</ol>
+</section>
+</main>
+<footer>Modul belajar debat • Tema lembut • Simpan sebagai index.html untuk dibuka di browser atau Acode.</footer>
+</div>
+<script>
+const search=document.getElementById('search');
+const details=[...document.querySelectorAll('details')];
+const bar=document.getElementById('bar'),count=document.getElementById('count');
+function updateProgress(){
+ const checked=[...document.querySelectorAll('.done-check:checked')].length;
+ const total=document.querySelectorAll('.done-check').length;
+ bar.style.width=(total?checked/total*100:0)+'%';
+ count.textContent=checked+' bagian dipelajari';
+}
+details.forEach((d,i)=>{
+ const label=document.createElement('label');
+ label.style.cssText='display:inline-flex;gap:7px;align-items:center;margin-top:9px;color:#777287;font-size:.85rem;cursor:pointer';
+ const cb=document.createElement('input');cb.type='checkbox';cb.className='done-check';cb.addEventListener('change',updateProgress);
+ label.append(cb,document.createTextNode(' Tandai sudah dipelajari'));
+ d.append(label);
+});
+function toggleAll(open){details.forEach(d=>d.open=open)}
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLowerCase();
+ document.querySelectorAll('details').forEach(d=>{
+   const match=!q||d.innerText.toLowerCase().includes(q);
+   d.classList.toggle('hidden',!match);
+   if(q&&match)d.open=true;
+ });
+ document.querySelectorAll('section.card').forEach(s=>{
+   if(['mosi4','mosi5','ringkasan','strategi','sumber'].includes(s.id)){
+     const visible=[...s.querySelectorAll('details')].some(d=>!d.classList.contains('hidden'));
+     const own=s.innerText.toLowerCase().includes(q);
+     s.classList.toggle('hidden',!!q&&!visible&&!own);
+   }
+ });
+});
+updateProgress();
+</script>
+</body>
+</html>
